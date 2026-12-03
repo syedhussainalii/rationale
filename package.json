@@ -1,0 +1,28 @@
+{
+  "name": "rationale",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node ./node_modules/concurrently/dist/bin/concurrently.js \"npm run dev --workspace=@rationale/api\" \"npm run dev --workspace=@rationale/web\"",
+    "dev:web": "npm run dev --workspace=@rationale/web",
+    "dev:api": "npm run dev --workspace=@rationale/api",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "dependencies": {
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0"
+  }
+}
